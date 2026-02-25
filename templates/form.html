@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Promotion Prediction</title>
+</head>
+<body>
+
+<h2>Promotion Prediction Form</h2>
+
+<form action="/predict" method="POST">
+
+    Department:
+    <select name="department">
+        <option>IT</option>
+        <option>Sales</option>
+        <option>HR</option>
+        <option>Finance</option>
+    </select><br><br>
+
+    Education:
+    <select name="education">
+        <option>Bachelors</option>
+        <option>Masters</option>
+        <option>PhD</option>
+    </select><br><br>
+
+    Gender:
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+
+    Recruitment Channel:
+    <select name="recruitment_channel">
+        <option>Referral</option>
+        <option>Online</option>
+        <option>Walk-in</option>
+    </select><br><br>
+
+    Previous Year Rating:
+    <input type="number" name="previous_year_rating" min="1" max="5"><br><br>
+
+    <input type="submit" value="Predict">
+</form>
+
+{% if prediction %}
+    <h3>Result: {{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>
